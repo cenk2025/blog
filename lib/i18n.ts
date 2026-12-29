@@ -36,10 +36,17 @@ export type Dictionary = {
     authorTitle: string;
     authorText: string;
     authorCta: string;
-    newsletterTitle: string;
-    newsletterSubtitle: string;
-    newsletterPlaceholder: string;
-    newsletterButton: string;
+  };
+  newsletter: {
+    title: string;
+    subtitle: string;
+    placeholder: string;
+    button: string;
+    sending: string;
+    consent: string;
+    privacy: string;
+    sent: string;
+    error: string;
   };
   blog: {
     eyebrow: string;
@@ -142,11 +149,18 @@ export const dictionaries: Record<Locale, Dictionary> = {
       authorTitle: "Skills made visible.",
       authorText:
         "VOON IQ is an AI startup from Jyväskylä. This blog is where I think out loud about the products we build — SkillPath, Talent Factory and BizPulse — and the ideas behind them.",
-      authorCta: "Read more",
-      newsletterTitle: "New articles, straight to your inbox.",
-      newsletterSubtitle: "One short email when something new is published. No spam.",
-      newsletterPlaceholder: "Your email address",
-      newsletterButton: "Subscribe"
+      authorCta: "Read more"
+    },
+    newsletter: {
+      title: "VOON IQ's newsletter.",
+      subtitle: "New articles and news about our services, about once a month.",
+      placeholder: "Your email address",
+      button: "Subscribe",
+      sending: "Sending…",
+      consent: "I want to receive the VOON IQ newsletter. I can unsubscribe at any time with the link in every email.",
+      privacy: "Privacy policy (voon.fi)",
+      sent: "Almost done. We sent you a confirmation link. Check your spam folder too if you can't find the email.",
+      error: "Something went wrong. Please try again or email info@voon.fi."
     },
     blog: {
       eyebrow: "Articles",
@@ -251,11 +265,18 @@ export const dictionaries: Record<Locale, Dictionary> = {
       authorTitle: "Osaaminen näkyviin.",
       authorText:
         "VOON IQ on jyväskyläläinen tekoälystartup. Tässä blogissa ajattelen ääneen tuotteista, joita rakennamme – SkillPath, Talent Factory ja BizPulse – ja niiden taustalla olevista ideoista.",
-      authorCta: "Lue lisää",
-      newsletterTitle: "Uudet artikkelit suoraan sähköpostiisi.",
-      newsletterSubtitle: "Yksi lyhyt viesti, kun jotain uutta julkaistaan. Ei roskapostia.",
-      newsletterPlaceholder: "Sähköpostiosoitteesi",
-      newsletterButton: "Tilaa"
+      authorCta: "Lue lisää"
+    },
+    newsletter: {
+      title: "VOON IQ:n uutiskirje.",
+      subtitle: "Uudet artikkelit ja uutisia palveluistamme noin kerran kuussa.",
+      placeholder: "Sähköpostiosoitteesi",
+      button: "Tilaa",
+      sending: "Lähetetään…",
+      consent: "Haluan VOON IQ:n uutiskirjeen. Voin perua tilauksen milloin tahansa jokaisen viestin linkistä.",
+      privacy: "Tietosuojaseloste (voon.fi)",
+      sent: "Vielä yksi vaihe. Lähetimme sinulle vahvistuslinkin. Tarkista myös roskaposti, jos viestiä ei näy.",
+      error: "Tilaus ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen info@voon.fi."
     },
     blog: {
       eyebrow: "Artikkelit",
