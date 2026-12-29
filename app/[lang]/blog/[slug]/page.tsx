@@ -3,7 +3,7 @@ import { PostCard } from "@/components/post-card";
 import { SocialShare } from "@/components/social-share";
 import { getDictionary, isValidLocale, Locale } from "@/lib/i18n";
 import { getPost, getPosts } from "@/lib/posts";
-import { authorLinkedIn, siteName, siteUrl } from "@/lib/site";
+import { authorLinkedIn, siteName, siteUrl, organizationJsonLd } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -93,14 +93,7 @@ export default async function BlogPostPage({
       name: post.author,
       url: authorLinkedIn
     },
-    publisher: {
-      "@type": "Organization",
-      name: "VOON IQ",
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/brand/voon-logo-color.png`
-      }
-    }
+    publisher: organizationJsonLd
   };
 
   return (

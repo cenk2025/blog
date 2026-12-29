@@ -1,5 +1,5 @@
 import { getDictionary, isValidLocale, Locale } from "@/lib/i18n";
-import { authorLinkedIn, siteName } from "@/lib/site";
+import { authorLinkedIn, company, companySocials, siteName } from "@/lib/site";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -61,10 +61,32 @@ export default async function ContactPage({
             <a href={authorLinkedIn} target="_blank" rel="noreferrer" className="hover:text-brand">
               Cenk Yakinlar
             </a>
+            <span className="block text-[17px] font-normal text-fg-2">{dict.home.authorRole}</span>
           </ContactItem>
           <ContactItem label={dict.contactPage.locationLabel}>{dict.contactPage.locationValue}</ContactItem>
           <ContactItem label={dict.contactPage.collaborationLabel}>
             {dict.contactPage.collaborationValue}
+          </ContactItem>
+          <ContactItem label={dict.contactPage.companyLabel}>
+            {company.legalName}
+            <span className="block text-[17px] font-normal text-fg-2">
+              {dict.footer.businessIdLabel} {company.businessId}
+            </span>
+          </ContactItem>
+          <ContactItem label={dict.contactPage.socialLabel}>
+            <span className="flex flex-wrap gap-x-6">
+              {companySocials.map((social) => (
+                <a
+                  key={social.key}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center hover:text-brand"
+                >
+                  {social.label}
+                </a>
+              ))}
+            </span>
           </ContactItem>
         </div>
       </div>

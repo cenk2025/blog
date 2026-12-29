@@ -1,8 +1,13 @@
 import { Dictionary, Locale } from "@/lib/i18n";
-import { authorLinkedIn } from "@/lib/site";
-import { Linkedin } from "lucide-react";
+import { company, companySocials, products } from "@/lib/site";
+import { Instagram, Linkedin, Youtube } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Logo } from "@/components/logo";
+
+const socialIcons = { linkedin: Linkedin, instagram: Instagram, youtube: Youtube };
+
+const linkClass = "inline-flex min-h-[44px] items-center text-[17px] text-fg-2 transition hover:text-fg";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const year = new Date().getFullYear();
@@ -16,46 +21,84 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <footer className="bg-bg-alt">
-      <div className="container-wide py-14">
-        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
+      <div className="container-wide py-14 md:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr] lg:gap-16">
           <div>
             <Logo className="h-7 w-auto" />
-            <p className="mt-4 text-[17px] font-semibold text-fg">{dict.footer.tagline}</p>
-            <p className="mt-1 text-[15px] text-fg-2">{dict.footer.product} · Jyväskylä</p>
+            <p className="mt-5 text-[19px] font-semibold text-fg">{dict.footer.tagline}</p>
+            <p className="mt-1 text-[17px] text-fg-2">{dict.footer.product}</p>
+            <ul className="-ml-3 mt-5 flex gap-1">
+              {companySocials.map((social) => {
+                const Icon = socialIcons[social.key];
+                return (
+                  <li key={social.key}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`VOON IQ – ${social.label}`}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-fg-2 transition hover:bg-fill hover:text-fg"
+                    >
+                      <Icon className="h-[22px] w-[22px]" aria-hidden />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-12 gap-y-3 text-[15px] sm:flex sm:gap-8">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} className="text-fg-2 transition hover:text-fg">
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="https://voon.fi"
-              target="_blank"
-              rel="noreferrer"
-              className="text-fg-2 transition hover:text-fg"
-            >
-              voon.fi
-            </Link>
-          </nav>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+            <FooterColumn title={dict.footer.blogTitle}>
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </FooterColumn>
+
+            <FooterColumn title={dict.footer.productsTitle}>
+              {products.map((product) => (
+                <li key={product.href}>
+                  <a href={product.href} target="_blank" rel="noreferrer" className={linkClass}>
+                    {product.label}
+                  </a>
+                </li>
+              ))}
+            </FooterColumn>
+
+            <FooterColumn title={dict.footer.contactTitle}>
+              <li>
+                <a href={`mailto:${company.email}`} className={linkClass}>
+                  {company.email}
+                </a>
+              </li>
+              <li>
+                <a href={company.url} target="_blank" rel="noreferrer" className={linkClass}>
+                  voon.fi
+                </a>
+              </li>
+              <li className="flex min-h-[44px] items-center text-[17px] text-fg-2">
+                {dict.contactPage.locationValue}
+              </li>
+            </FooterColumn>
+          </div>
         </div>
 
-        <div className="mt-12 flex items-center justify-between gap-4 border-t border-line pt-6 text-[14px] text-fg-3">
-          <p>
-            © {year} Cenk Yakinlar · VOON IQ. {dict.footer.rights}
-          </p>
-          <Link
-            href={authorLinkedIn}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-fg-2 transition hover:bg-fill hover:text-fg"
-          >
-            <Linkedin className="h-[18px] w-[18px]" />
-          </Link>
-        </div>
+        <p className="mt-14 text-[15px] leading-relaxed text-fg-2">
+          © {year} {company.legalName} · {dict.footer.businessIdLabel} {company.businessId}. {dict.footer.rights}
+        </p>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h2 className="mb-2 text-[17px] font-semibold text-fg">{title}</h2>
+      <ul>{children}</ul>
+    </div>
   );
 }
