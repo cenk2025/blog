@@ -35,7 +35,7 @@ export function NewsletterCard({ locale, text }: { locale: Locale; text: Diction
   };
 
   return (
-    <div className="relative overflow-hidden rounded-[34px] bg-black px-7 py-14 text-[#f5f5f7] md:px-16 md:py-20">
+    <div id="newsletter" className="relative scroll-mt-24 overflow-hidden rounded-[34px] bg-black px-7 py-14 text-[#f5f5f7] md:px-16 md:py-20">
       <Image
         src="/brand/voon-mark-color.png"
         alt=""
