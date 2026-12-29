@@ -158,7 +158,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       <AnimatedSection className="pb-24 md:pb-32">
         <div className="container-wide">
-          <NewsletterCard dict={dict} />
+          <NewsletterCard locale={locale} text={dict.newsletter} />
         </div>
       </AnimatedSection>
     </>
