@@ -1,9 +1,10 @@
 import { ArticleBody } from "@/components/article-body";
+import { NewsletterCard } from "@/components/newsletter-card";
 import { PostCard } from "@/components/post-card";
 import { SocialShare } from "@/components/social-share";
 import { getDictionary, isValidLocale, Locale } from "@/lib/i18n";
 import { getPost, getPosts } from "@/lib/posts";
-import { authorLinkedIn, siteName, siteUrl, organizationJsonLd } from "@/lib/site";
+import { authorLinkedIn, authorPhoto, siteName, siteUrl, organizationJsonLd } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -113,7 +114,7 @@ export default async function BlogPostPage({
 
           <div className="mt-8 flex items-center gap-3 border-y border-line py-4">
             <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full">
-              <Image src="/images/author.jpg" alt={post.author} fill sizes="44px" className="object-cover" />
+              <Image src={authorPhoto} alt={post.author} fill sizes="44px" className="object-cover" />
             </span>
             <div className="leading-tight">
               <p className="text-[17px] font-semibold">{post.author}</p>
@@ -172,6 +173,10 @@ export default async function BlogPostPage({
           </div>
         </div>
       </article>
+
+      <div className="container-wide pb-20 md:pb-28">
+        <NewsletterCard locale={locale} text={dict.newsletter} />
+      </div>
 
       {morePosts.length > 0 && (
         <section className="section bg-bg-alt">

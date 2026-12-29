@@ -1,3 +1,4 @@
+import { NewsletterCard } from "@/components/newsletter-card";
 import { PostCard } from "@/components/post-card";
 import { SectionHeader } from "@/components/section-header";
 import { getDictionary, isValidLocale, Locale } from "@/lib/i18n";
@@ -65,6 +66,10 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
         ) : (
           <p className="t-sub py-20 text-center">{dict.blog.empty}</p>
         )}
+
+        <div className="mt-16 md:mt-24">
+          <NewsletterCard locale={locale} text={dict.newsletter} />
+        </div>
       </div>
     </div>
   );
