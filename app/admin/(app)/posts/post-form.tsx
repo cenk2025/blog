@@ -204,7 +204,7 @@ export function PostForm({
         </div>
         <div>
           <label className="mb-2 block text-sm font-medium">
-            Content (Markdown supported, empty lines for paragraphs)
+            Content (empty line = new paragraph, **bold**, [link text](https://…))
           </label>
           <textarea
             required
@@ -246,7 +246,9 @@ export function PostForm({
           />
         </div>
         <div>
-          <label className="mb-2 block text-sm font-medium">Content</label>
+          <label className="mb-2 block text-sm font-medium">
+            Content (empty line = new paragraph, **bold**, [link text](https://…))
+          </label>
           <textarea
             required
             rows={10}
