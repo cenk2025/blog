@@ -264,6 +264,17 @@ body {
     font-weight: 600;
   }
 
+  .prose-voon a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose-voon a:hover {
+    text-decoration-thickness: 2px;
+  }
+
   .prose-voon .lead-line {
     display: block;
     margin-top: 0.6em;

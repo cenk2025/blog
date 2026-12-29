@@ -1,16 +1,26 @@
 import { Fragment, type ReactNode } from "react";
 
-// Renders the stored paragraphs: keeps line breaks, supports **bold**,
-// turns a short first line ("🚀 Heading\nBody…") into a sub-heading and
+// Renders the stored paragraphs: keeps line breaks, supports **bold**
+// and [links](https://…), turns a short first line ("🚀 Heading\nBody…") into a sub-heading and
 // a paragraph that is only a quotation into a pull quote.
+// Only http(s) addresses become links; anything else stays as text.
+const LINK = /^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/;
+
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i}>{part.slice(2, -2)}</strong>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    )
-  );
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g).map((part, i) => {
+    const link = part.match(LINK);
+    if (link) {
+      return (
+        <a key={i} href={link[2]}>
+          {link[1]}
+        </a>
+      );
+    }
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
 }
 
 const isQuote = (text: string) => /^[“”"«]/.test(text) && /[“”"»]\.?$/.test(text) && text.length < 220;
