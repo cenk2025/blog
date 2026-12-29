@@ -1,4 +1,5 @@
 import { Dictionary, Locale } from "@/lib/i18n";
+import { authorPhoto } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -20,7 +21,7 @@ export function HeroSection({ locale, dict }: { locale: Locale; dict: Dictionary
       </div>
 
       <div className="container-wide">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[34px] md:aspect-[2/1]">
+        <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] rounded-[34px] md:aspect-[2/1]">
           <Image
             src="/images/covers/default.jpg"
             alt=""
@@ -29,13 +30,13 @@ export function HeroSection({ locale, dict }: { locale: Locale; dict: Dictionary
             sizes="(max-width: 1200px) 100vw, 1200px"
             className="focus-in object-cover"
           />
-          <div className="glass absolute bottom-4 left-4 flex items-center gap-3 rounded-[22px] py-2.5 pl-2.5 pr-5 md:bottom-8 md:left-8">
-            <span className="relative h-11 w-11 overflow-hidden rounded-full">
-              <Image src="/images/author.jpg" alt="Cenk Yakinlar" fill sizes="44px" className="object-cover" />
+          <div className="glass absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-[22px] py-2.5 pl-2.5 pr-5 md:bottom-8 md:left-8">
+            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
+              <Image src={authorPhoto} alt="Cenk Yakinlar" fill sizes="56px" className="object-cover" />
             </span>
             <span className="text-left leading-tight">
               <span className="block text-[17px] font-semibold">Cenk Yakinlar</span>
-              <span className="block text-[14px] text-[#6e6e73]">Founder & CEO, VOON IQ</span>
+              <span className="mt-0.5 block text-[15px] text-[#424245]">{dict.home.authorRole}</span>
             </span>
           </div>
         </div>

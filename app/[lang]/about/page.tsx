@@ -1,5 +1,5 @@
 import { getDictionary, isValidLocale, Locale } from "@/lib/i18n";
-import { siteName } from "@/lib/site";
+import { authorPhoto, siteName } from "@/lib/site";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,9 +61,15 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               {dict.aboutPage.cta}
             </a>
           </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-[34px]">
-            <Image src="/images/author.jpg" alt="Cenk Yakinlar" fill priority sizes="340px" className="object-cover" />
-          </div>
+          <figure className="mx-auto w-full max-w-[340px]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[34px]">
+              <Image src={authorPhoto} alt="Cenk Yakinlar" fill priority sizes="340px" className="object-cover" />
+            </div>
+            <figcaption className="mt-5 text-[19px] font-semibold text-fg">
+              Cenk Yakinlar
+              <span className="block text-[17px] font-normal text-fg-2">{dict.home.authorRole}</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

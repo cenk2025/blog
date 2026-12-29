@@ -32,6 +32,7 @@ export type Dictionary = {
     categoriesTitle: string;
     categoriesSubtitle: string;
     authorEyebrow: string;
+    authorRole: string;
     authorTitle: string;
     authorText: string;
     authorCta: string;
@@ -86,6 +87,8 @@ export type Dictionary = {
     emailValue: string;
     locationValue: string;
     collaborationValue: string;
+    companyLabel: string;
+    socialLabel: string;
     cta: string;
   };
   notFound: {
@@ -97,6 +100,10 @@ export type Dictionary = {
     tagline: string;
     rights: string;
     product: string;
+    blogTitle: string;
+    productsTitle: string;
+    contactTitle: string;
+    businessIdLabel: string;
   };
 };
 
@@ -118,7 +125,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: "VOON IQ Blog",
       title: "Thoughts on AI, skills and the future of work.",
       intro:
-        "I'm Cenk Yakinlar, founder of VOON IQ. I write about intelligent systems, learning and what it takes to build products that make skills visible.",
+        "I'm Cenk Yakinlar, founder and CEO of VOON IQ. I write about intelligent systems, learning and what it takes to build products that make skills visible.",
       ctaPrimary: "Read the latest",
       ctaSecondary: "Browse topics"
     },
@@ -131,6 +138,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       categoriesTitle: "Explore by topic.",
       categoriesSubtitle: "Find the writing that matters to you.",
       authorEyebrow: "About the author",
+      authorRole: "Founder & CEO, VOON IQ Oy",
       authorTitle: "Skills made visible.",
       authorText:
         "VOON IQ is an AI startup from Jyväskylä. This blog is where I think out loud about the products we build — SkillPath, Talent Factory and BizPulse — and the ideas behind them.",
@@ -187,9 +195,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       emailLabel: "Email",
       locationLabel: "Location",
       collaborationLabel: "Collaboration",
-      emailValue: "cenk.yakinlar@hotmail.com",
+      emailValue: "info@voon.fi",
       locationValue: "Jyväskylä, Finland",
       collaborationValue: "Product strategy, AI prototyping, keynote speaking",
+      companyLabel: "Company",
+      socialLabel: "Follow VOON IQ",
       cta: "Send an email"
     },
     notFound: {
@@ -200,7 +210,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
     footer: {
       tagline: "Skills made visible.",
       rights: "All rights reserved.",
-      product: "A VOON IQ publication"
+      product: "A VOON IQ publication",
+      blogTitle: "Blog",
+      productsTitle: "Products",
+      contactTitle: "Contact",
+      businessIdLabel: "Business ID"
     }
   },
   fi: {
@@ -220,7 +234,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: "VOON IQ Blogi",
       title: "Ajatuksia tekoälystä, osaamisesta ja työn tulevaisuudesta.",
       intro:
-        "Olen Cenk Yakinlar, VOON IQ:n perustaja. Kirjoitan älykkäistä järjestelmistä, oppimisesta ja siitä, mitä vaatii rakentaa tuotteita, jotka tuovat osaamisen näkyviin.",
+        "Olen Cenk Yakinlar, VOON IQ:n perustaja ja toimitusjohtaja. Kirjoitan älykkäistä järjestelmistä, oppimisesta ja siitä, mitä vaatii rakentaa tuotteita, jotka tuovat osaamisen näkyviin.",
       ctaPrimary: "Lue uusimmat",
       ctaSecondary: "Selaa aiheita"
     },
@@ -233,6 +247,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       categoriesTitle: "Selaa aiheittain.",
       categoriesSubtitle: "Löydä sinua kiinnostavat kirjoitukset.",
       authorEyebrow: "Kirjoittajasta",
+      authorRole: "Perustaja ja toimitusjohtaja, VOON IQ Oy",
       authorTitle: "Osaaminen näkyviin.",
       authorText:
         "VOON IQ on jyväskyläläinen tekoälystartup. Tässä blogissa ajattelen ääneen tuotteista, joita rakennamme – SkillPath, Talent Factory ja BizPulse – ja niiden taustalla olevista ideoista.",
@@ -289,9 +304,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       emailLabel: "Sähköposti",
       locationLabel: "Sijainti",
       collaborationLabel: "Yhteistyö",
-      emailValue: "cenk.yakinlar@hotmail.com",
+      emailValue: "info@voon.fi",
       locationValue: "Jyväskylä",
       collaborationValue: "Tuotestrategia, tekoälyprototyypit, keynote-puheenvuorot",
+      companyLabel: "Yritys",
+      socialLabel: "Seuraa VOON IQ:ta",
       cta: "Lähetä sähköpostia"
     },
     notFound: {
@@ -302,7 +319,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
     footer: {
       tagline: "Osaaminen näkyviin.",
       rights: "Kaikki oikeudet pidätetään.",
-      product: "VOON IQ -julkaisu"
+      product: "VOON IQ -julkaisu",
+      blogTitle: "Blogi",
+      productsTitle: "Tuotteet",
+      contactTitle: "Yhteys",
+      businessIdLabel: "Y-tunnus"
     }
   }
 };

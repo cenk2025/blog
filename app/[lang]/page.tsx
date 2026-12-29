@@ -6,6 +6,7 @@ import { PostCard } from "@/components/post-card";
 import { SectionHeader } from "@/components/section-header";
 import { getDictionary, isValidLocale, Locale } from "@/lib/i18n";
 import { getCategories, getPosts } from "@/lib/posts";
+import { authorJsonLd, authorPhoto, organizationJsonLd, siteName, siteUrl } from "@/lib/site";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -55,6 +56,23 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const featuredSlugs = new Set(featuredPosts.map((p) => p.slug));
   const latestPosts = restPosts.filter((p) => !featuredSlugs.has(p.slug)).slice(0, 6);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd,
+      authorJsonLd,
+      {
+        "@type": "Blog",
+        "@id": `${siteUrl}/#blog`,
+        name: siteName,
+        url: `${siteUrl}/${locale}`,
+        inLanguage: locale,
+        author: { "@id": authorJsonLd["@id"] },
+        publisher: { "@id": organizationJsonLd["@id"] }
+      }
+    ]
+  };
+
   const cardProps = {
     locale,
     readLabel: dict.blog.readArticle,
@@ -63,6 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection locale={locale} dict={dict} />
 
       {leadPost && (
@@ -120,11 +139,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <AnimatedSection className="section">
         <div className="container-apple grid items-center gap-10 md:grid-cols-[280px_1fr] md:gap-16">
           <div className="relative mx-auto aspect-square w-56 overflow-hidden rounded-full md:w-full">
-            <Image src="/images/author.jpg" alt="Cenk Yakinlar" fill sizes="280px" className="object-cover" />
+            <Image src={authorPhoto} alt="Cenk Yakinlar" fill sizes="280px" className="object-cover" />
           </div>
           <div>
             <p className="t-eyebrow">{dict.home.authorEyebrow}</p>
             <h2 className="t-title mt-3">{dict.home.authorTitle}</h2>
+            <p className="mt-4 text-[19px] font-semibold text-fg">
+              Cenk Yakinlar
+              <span className="block text-[17px] font-normal text-fg-2">{dict.home.authorRole}</span>
+            </p>
             <p className="t-sub mt-5">{dict.home.authorText}</p>
             <Link href={`/${locale}/about`} className="link-more mt-6 text-[17px]">
               {dict.home.authorCta}
